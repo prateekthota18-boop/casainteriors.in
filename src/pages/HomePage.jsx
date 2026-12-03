@@ -46,22 +46,36 @@ export default function HomePage() {
       />
 
       {/* Split Editorial Hero + Floating Room Category Strip */}
-      <section className="mx-auto max-w-[1320px] px-5 pt-24 pb-8 md:px-10 md:pt-28 lg:px-12">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
+      <section className="mx-auto max-w-[1320px] px-5 pt-22 pb-8 sm:pt-24 md:px-10 md:pt-28 lg:px-12">
+        <div className="grid items-center gap-5 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
+          <div className="order-1 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#957836]">
               CASA Interior Studio
             </p>
 
-            <h1 className="mt-3.5 font-serif text-[2.15rem] leading-[1.1] font-medium text-[#1F1A16] sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-3 font-serif text-[2.15rem] leading-[1.1] font-medium text-[#1F1A16] sm:text-5xl lg:text-[3.4rem]">
               Spaces Designed To Be Lived In.
             </h1>
+          </div>
 
-            <p className="mt-4 max-w-md text-[14.5px] leading-relaxed text-[#4A433B] sm:text-[15px]">
+          <div className="order-2 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
+            <div className="overflow-hidden rounded-2xl bg-[#F2E7D8] shadow-[0_10px_32px_rgba(31,26,22,0.08)]">
+              <img
+                src="/images/living-3.jpg"
+                alt="Minimal luxury living room designed by CASA Interior Studio"
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover object-center"
+              />
+            </div>
+          </div>
+
+          <div className="order-3 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start lg:pt-4">
+            <p className="max-w-md text-[14.5px] leading-relaxed text-[#4A433B] sm:text-[15px]">
               Quiet luxury residential interiors shaped by calm proportion, warm timber, natural stone, and thoughtful everyday functionality.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3 lg:mt-6">
               <Link
                 to="/projects"
                 className="inline-flex items-center gap-2 rounded-full bg-[#211B16] px-6 py-2.5 text-xs font-medium tracking-[0.06em] text-[#FBF4EC] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#957836] sm:px-7 sm:py-3"
@@ -77,22 +91,10 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-
-          <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl bg-[#F2E7D8] shadow-[0_10px_32px_rgba(31,26,22,0.08)]">
-              <img
-                src="/images/living-3.jpg"
-                alt="Minimal luxury living room designed by CASA Interior Studio"
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-[16/10] w-full object-cover object-center"
-              />
-            </div>
-          </div>
         </div>
 
         {/* Floating Room Quick-Links Bar */}
-        <div className="relative z-10 mx-auto mt-4 max-w-5xl rounded-xl border border-[#957836]/20 bg-[#FFFDF9] px-3 py-3 shadow-[0_8px_28px_rgba(31,26,22,0.07)] sm:-mt-6 sm:px-6 sm:py-3.5 lg:-mt-8">
+        <div className="relative z-10 mx-auto mt-6 max-w-5xl rounded-xl border border-[#957836]/20 bg-[#FFFDF9] px-3 py-3 shadow-[0_8px_28px_rgba(31,26,22,0.07)] sm:px-6 sm:py-3.5 lg:-mt-8">
           <div className="grid grid-cols-2 gap-1 divide-[#957836]/20 sm:grid-cols-5 sm:gap-0 sm:divide-x">
             {roomCategories.map((item, idx) => {
               const Icon = item.icon;
