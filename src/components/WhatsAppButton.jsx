@@ -7,7 +7,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Message CASA Interior Studio on WhatsApp"
-      className="group fixed right-4 bottom-4 z-20 flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-[#957836]/50 bg-[#211B16] text-[#FBF4EC] shadow-md transition-all duration-200 hover:bg-[#957836] sm:right-6 sm:bottom-6 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5 md:right-7 md:bottom-7"
+      className="group fixed right-4 bottom-4 z-20 flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-[#D2B475]/75 bg-[#211B16] text-[#FBF4EC] shadow-[0_4px_18px_rgba(0,0,0,0.28)] transition-all duration-200 hover:bg-[#957836] sm:right-6 sm:bottom-6 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5 md:right-7 md:bottom-7"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
