@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { STUDIO_INFO } from '../data/studio';
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { buildWhatsAppUrl, STUDIO_INFO } from '../data/studio';
 
 const quickLinks = [
   { label: 'Home', to: '/' },
@@ -11,37 +12,47 @@ const quickLinks = [
 ];
 
 export default function Footer() {
+  const telHref = `tel:${STUDIO_INFO.phone.replace(/[^\d+]/g, '')}`;
+
   return (
-    <footer className="bg-[#211B16] text-[#FBF4EC]">
-      <div className="mx-auto max-w-[1320px] px-5 py-12 md:px-10 md:py-14 lg:px-12">
-        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-12 md:gap-8">
-          <div className="sm:col-span-2 md:col-span-4">
-            <Link
-              to="/"
-              aria-label="CASA Interior Studio"
-              className="inline-block rounded-lg bg-[#FBF4EC] px-3 py-2"
-            >
+    <footer className="border-t border-[#957836]/25 bg-[#FBF4EC] text-[#1F1A16]">
+      <div className="mx-auto max-w-[1320px] px-5 pt-10 pb-8 md:px-10 md:py-12 lg:px-12">
+        {/* Brand & CTA Row (logo blends seamlessly into #FBF4EC) */}
+        <div className="flex flex-col justify-between gap-5 pb-7 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <Link to="/" aria-label="CASA Interior Studio" className="shrink-0">
               <img
                 src="/images/logo.jpg"
                 alt="CASA Interior Studio"
-                className="h-12 w-auto object-contain"
+                className="h-14 w-auto object-contain sm:h-16"
               />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#E2D6C5]">
+            <p className="max-w-sm text-[13.5px] leading-relaxed text-[#4A433B] sm:text-sm">
               Residential interior design studio focused on calm proportion, tactile materials, and spaces designed to be lived in.
             </p>
           </div>
 
-          <div className="md:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D2B475]">
+          <Link
+            to="/contact"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3 text-xs font-medium tracking-[0.06em] text-[#FBF4EC] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#957836] sm:w-auto"
+          >
+            <span>Book a Consultation</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </div>
+
+        {/* Structured Info Card */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-6 rounded-2xl border border-[#957836]/20 bg-[#F3E8DA]/80 p-5 sm:p-7 md:grid-cols-12 md:gap-8">
+          <div className="col-span-1 md:col-span-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#957836]">
               Quick Links
             </p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+            <ul className="mt-3.5 grid grid-cols-1 gap-y-2 text-[13.5px] sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2.5">
               {quickLinks.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-[#E8DDD0] transition-colors duration-200 hover:text-[#D2B475]"
+                    className="font-medium text-[#1F1A16] transition-colors duration-200 hover:text-[#957836]"
                   >
                     {item.label}
                   </Link>
@@ -50,38 +61,69 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D2B475]">
-              Studio Contact
-            </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#E8DDD0]">
-              <li>{STUDIO_INFO.phone}</li>
-              <li>{STUDIO_INFO.email}</li>
-              <li>{STUDIO_INFO.address}</li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D2B475]">
+          <div className="col-span-1 md:order-3 md:col-span-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#957836]">
               Connect
             </p>
-            <div className="mt-4 space-y-2.5 text-sm">
+            <div className="mt-3.5 space-y-2.5 text-[13.5px]">
               <a
                 href={STUDIO_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-col text-[#FBF4EC] transition-colors hover:text-[#D2B475]"
+                className="group flex items-center gap-1 font-medium text-[#1F1A16] transition-colors hover:text-[#957836]"
               >
-                <span className="text-[#C8BBA9]">Instagram</span>
-                <span className="font-medium">{STUDIO_INFO.instagramHandle}</span>
+                <span className="truncate">{STUDIO_INFO.instagramHandle}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#957836]" aria-hidden="true" />
               </a>
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block font-medium text-[#4A433B] transition-colors hover:text-[#957836]"
+              >
+                WhatsApp Studio &rarr;
+              </a>
+              <p className="text-xs text-[#4A433B]">
+                {STUDIO_INFO.instagramCommunityLine}
+              </p>
             </div>
+          </div>
+
+          <div className="col-span-2 border-t border-[#957836]/15 pt-5 md:order-2 md:col-span-5 md:border-t-0 md:border-x md:border-[#957836]/15 md:px-8 md:pt-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#957836]">
+              Studio Contact
+            </p>
+            <ul className="mt-3.5 space-y-2.5 text-[13.5px] text-[#1F1A16]">
+              <li>
+                <a
+                  href={telHref}
+                  className="inline-flex items-center gap-2.5 font-medium transition-colors hover:text-[#957836]"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#957836]" aria-hidden="true" />
+                  <span>{STUDIO_INFO.phone}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${STUDIO_INFO.email}`}
+                  className="inline-flex items-center gap-2.5 font-medium break-all transition-colors hover:text-[#957836]"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#957836]" aria-hidden="true" />
+                  <span>{STUDIO_INFO.email}</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5 text-[#4A433B]">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#957836]" aria-hidden="true" />
+                <span>{STUDIO_INFO.address}</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#FBF4EC]/15 pt-6 text-xs text-[#C8BBA9] sm:flex-row sm:items-center">
-          <p>© 2026 CASA Interior Studio</p>
-          <p className="uppercase tracking-[0.18em]">Residential Interior Design</p>
+        {/* Bottom Copyright Bar */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-2 pr-14 text-xs text-[#4A433B] sm:flex-row sm:items-center sm:pr-0">
+          <p className="font-medium text-[#1F1A16]">© 2026 CASA Interior Studio</p>
+          <p className="uppercase tracking-[0.16em]">Residential Interior Design</p>
         </div>
       </div>
     </footer>
